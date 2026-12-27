@@ -67,6 +67,7 @@ declare namespace DePayWidgets {
 
   interface PaymentOptions {
     accept?: AcceptOptions[];
+    funding?: 'bitpont';
     amount?: {
       currency?: string;
       fix?: number;

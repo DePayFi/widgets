@@ -1,4 +1,5 @@
 import addressEllipsis from '../helpers/addressEllipsis'
+import fundingOptions from '../helpers/fundingOptions'
 
 import Blockchains from '@depay/web3-blockchains'
 import ClosableContext from '../contexts/ClosableContext'
@@ -10,7 +11,9 @@ import WalletContext from '../contexts/WalletContext'
 
 export default ()=> {
 
-  const { accept } = useContext(ConfigurationContext)
+  const configuration = useContext(ConfigurationContext)
+  const { accept } = configuration
+  const options = fundingOptions(configuration)
   const { close } = useContext(ClosableContext)
   const { wallet } = useContext(WalletContext)
   const [ walletAddress, setWalletAddress ] = useState()
@@ -63,6 +66,23 @@ export default ()=> {
                 <div className="ResponsiveText FontWeightLight TextCenter">{walletAddress}</div>
               </div>
             </div>
+
+            { options && (
+              <details className="Text PaddingTopS PaddingBottomXS PaddingLeftM PaddingRightM">
+                <summary>Need USDC on {options.network}?</summary>
+                <p className="PaddingTopS PaddingBottomXS">
+                  Use your own wallet. Review fees on Bitpont, then return here to pay.
+                  Funding your wallet does not complete this purchase.
+                </p>
+                { options.routes.map(({ label, url })=>(
+                  <div key={url} className="PaddingTopS">
+                    <a className="Card secondary small inlineBlock" href={url} target="_blank" rel="noopener noreferrer">
+                      {label} on Bitpont
+                    </a>
+                  </div>
+                )) }
+              </details>
+            ) }
 
           </div>
         </div>

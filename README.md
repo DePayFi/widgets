@@ -222,6 +222,18 @@ If you do not pass an amount, the user will be able to select an amount within t
 The address receiving the payment. Always double check that you've set the right address.
 
 
+#### funding
+
+For an unmanaged payment that accepts only native USDC on Base, Arbitrum or Solana,
+set `funding: 'bitpont'` to offer optional help in the **Not Enough Funds** dialog.
+Leave this option out to keep the default checkout. The help is hidden for
+sales, integrations, multiple accepted assets, token filters and custom input tokens.
+
+The customer can review a swap or bridge on [Bitpont](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/)
+in a separate tab. Links contain no wallet, merchant, amount or order information.
+Bitpont can earn fees on completed swaps and bridges. The customer funds their
+own wallet and must return to the widget to complete payment.
+
 #### amount
 
 ##### fixed currency amounts
