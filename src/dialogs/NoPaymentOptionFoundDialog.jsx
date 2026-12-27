@@ -1,4 +1,3 @@
-import addressEllipsis from '../helpers/addressEllipsis'
 import fundingOptions from '../helpers/fundingOptions'
 
 import Blockchains from '@depay/web3-blockchains'
@@ -6,21 +5,19 @@ import ClosableContext from '../contexts/ClosableContext'
 import ConfigurationContext from '../contexts/ConfigurationContext'
 import Dialog from '../components/Dialog'
 import QuestionsGraphic from '../graphics/wallets/questions'
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import WalletContext from '../contexts/WalletContext'
 
 export default ()=> {
 
   const configuration = useContext(ConfigurationContext)
   const { accept } = configuration
-  const options = fundingOptions(configuration)
   const { close } = useContext(ClosableContext)
-  const { wallet } = useContext(WalletContext)
-  const [ walletAddress, setWalletAddress ] = useState()
-
-  useEffect(()=>{
-    wallet.account().then(setWalletAddress)
-  }, [wallet])
+  const { wallet, account: walletAddress } = useContext(WalletContext)
+  // PaymentProvider pauses route updates when no routes are available.
+  // Never reuse this checkout's funding suggestion for another account.
+  const [ checkedAccount ] = useState(walletAddress)
+  const options = walletAddress && checkedAccount === walletAddress && fundingOptions(configuration)
 
   return(
     <Dialog
@@ -71,7 +68,8 @@ export default ()=> {
               <details className="Text PaddingTopS PaddingBottomXS PaddingLeftM PaddingRightM">
                 <summary>Need USDC on {options.network}?</summary>
                 <p className="PaddingTopS PaddingBottomXS">
-                  Use your own wallet. Review fees on Bitpont, then return here to pay.
+                  Review fees on Bitpont and fund your own wallet. Once the USDC arrives,
+                  restart checkout to check your balance and review the payment.
                   Funding your wallet does not complete this purchase.
                 </p>
                 { options.routes.map(({ label, url })=>(

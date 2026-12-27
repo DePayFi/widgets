@@ -232,7 +232,9 @@ sales, integrations, multiple accepted assets, token filters and custom input to
 The customer can review a swap or bridge on [Bitpont](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/)
 in a separate tab. Links contain no wallet, merchant, amount or order information.
 Bitpont can earn fees on completed swaps and bridges. The customer funds their
-own wallet and must return to the widget to complete payment.
+own wallet. When there are no routes the widget pauses updates. Once USDC
+arrives, restart checkout with a fresh payment request so the customer can
+review the new routes and approve payment separately.
 
 #### amount
 
