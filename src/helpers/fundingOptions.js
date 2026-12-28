@@ -23,6 +23,7 @@ const markets = [
     network: 'Solana',
     token: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
     routes: [
+      { label: 'Swap SOL for USDC', url: 'https://www.bitpont.com/swap/sol/usdc/' },
       { label: 'Bridge Base USDC', url: 'https://www.bitpont.com/bridge/base/usdc/solana/usdc/' }
     ]
   }

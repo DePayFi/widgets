@@ -67,8 +67,10 @@ export default ()=> {
               <details className="Text PaddingTopS PaddingBottomXS PaddingLeftM PaddingRightM">
                 <summary>Need USDC on {options.network}?</summary>
                 <p className="PaddingTopS PaddingBottomXS">
-                  Review fees on Bitpont and fund your own wallet. Once the USDC arrives,
-                  restart checkout to check your balance and review the payment.
+                  Fund your own wallet. Check the recipient, minimum received and fees.
+                  Bitpont may earn a fee on eligible routes.
+                  { options.blockchain === 'solana' && ' Keep SOL for network fees.' }{' '}
+                  Once USDC arrives, restart checkout to review the payment.
                   Funding your wallet does not complete this purchase.
                 </p>
                 { options.routes.map(({ label, url })=>(

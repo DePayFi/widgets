@@ -30,7 +30,7 @@ describe('optional USDC funding', ()=>{
     for(const [asset, paths] of [
       [base, ['/swap/base/eth/usdc/', '/bridge/ethereum/usdc/base/usdc/']],
       [arbitrum, ['/swap/arbitrum/eth/usdc/', '/bridge/base/usdc/arbitrum/usdc/']],
-      [solana, ['/bridge/base/usdc/solana/usdc/']]
+      [solana, ['/swap/sol/usdc/', '/bridge/base/usdc/solana/usdc/']]
     ]) {
       const accept = [{ ...asset, receiver: 'merchant', amount: 99 }]
       const { routes } = fundingOptions({ ...config, accept, wallet: 'wallet', payload: 'order' })
