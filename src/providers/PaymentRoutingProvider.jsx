@@ -17,7 +17,7 @@ import ChangableAmountContext from '../contexts/ChangableAmountContext'
 import ConfigurationContext from '../contexts/ConfigurationContext'
 import debounce from '../helpers/debounce'
 import PaymentRoutingContext from '../contexts/PaymentRoutingContext'
-import React, { useState, useContext, useEffect, useCallback } from 'react'
+import React, { useState, useContext, useEffect, useCallback, useMemo } from 'react'
 import round from '../helpers/round'
 import routePayments from '../helpers/routePayments'
 import UpdatableContext from '../contexts/UpdatableContext'
@@ -41,8 +41,15 @@ export default (props)=>{
   const { amountsMissing, amount } = useContext(ChangableAmountContext)
   const { setError } = useContext(ErrorContext)
 
+  // Tie optional funding help to the wallet and checkout that requested routes.
+  // Never infer that a late, empty result belongs to the currently visible wallet.
+  const fundingSession = useMemo(()=>({ account, wallet, accept: props.accept }), [account, wallet, props.accept])
+  const [ fundingCheck, setFundingCheck ] = useState()
+
   const getPaymentRoutes = async ({ allRoutes, selectedRoute, updatable })=>{
     if(updatable == false || !props.accept || !account) { return }
+    const check = configuration.funding === 'bitpont' && { session: fundingSession }
+    if(check) { setFundingCheck(check) }
     let slowRoutingTimeout = setTimeout(() => { setSlowRouting(true) }, 3000)
     let allRoutesLoadedStart = Date.now()
     return new Promise((resolve, reject)=>{
@@ -59,6 +66,9 @@ export default (props)=>{
         }
       }))
       .then((routes)=>{
+        if(check && routes?.length === 0) {
+          setFundingCheck((latest)=>latest === check ? { ...check, routes } : latest)
+        }
         setUpdatedRoutes(routes)
         clearInterval(slowRoutingTimeout)
         resolve()
@@ -154,12 +164,20 @@ export default (props)=>{
     updateAllRoutes(selectedRoute, updatedRoutes)
   }, [selectedRoute, updatedRoutes])
 
+  // The exact empty result must still be current after the routing debounce.
+  const fundingAccount = (
+    allRoutes?.length === 0 &&
+    fundingCheck?.session === fundingSession &&
+    fundingCheck.routes === allRoutes
+  ) ? fundingSession.account : undefined
+
   return(
     <PaymentRoutingContext.Provider value={{
       selectedRoute,
       setSelectedRoute,
       refreshPaymentRoutes,
       allRoutes,
+      fundingAccount,
       allRoutesLoaded,
       slowRouting,
       updatedRouteWithNewPrice,

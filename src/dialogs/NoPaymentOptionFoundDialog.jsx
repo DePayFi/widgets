@@ -5,7 +5,8 @@ import ClosableContext from '../contexts/ClosableContext'
 import ConfigurationContext from '../contexts/ConfigurationContext'
 import Dialog from '../components/Dialog'
 import QuestionsGraphic from '../graphics/wallets/questions'
-import React, { useContext, useState } from 'react'
+import PaymentRoutingContext from '../contexts/PaymentRoutingContext'
+import React, { useContext } from 'react'
 import WalletContext from '../contexts/WalletContext'
 
 export default ()=> {
@@ -14,10 +15,8 @@ export default ()=> {
   const { accept } = configuration
   const { close } = useContext(ClosableContext)
   const { wallet, account: walletAddress } = useContext(WalletContext)
-  // PaymentProvider pauses route updates when no routes are available.
-  // Never reuse this checkout's funding suggestion for another account.
-  const [ checkedAccount ] = useState(walletAddress)
-  const options = walletAddress && checkedAccount === walletAddress && fundingOptions(configuration)
+  const routing = useContext(PaymentRoutingContext)
+  const options = walletAddress && routing?.fundingAccount === walletAddress && fundingOptions(configuration)
 
   return(
     <Dialog
