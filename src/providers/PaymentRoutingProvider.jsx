@@ -21,6 +21,7 @@ import React, { useState, useContext, useEffect, useCallback, useMemo } from 're
 import round from '../helpers/round'
 import routePayments from '../helpers/routePayments'
 import UpdatableContext from '../contexts/UpdatableContext'
+import usdcShortfall from '../helpers/usdcShortfall'
 import WalletContext from '../contexts/WalletContext'
 import ErrorContext from '../contexts/ErrorContext'
 import { canFundEmptyCheckout } from '../helpers/fundingOptions'
@@ -168,11 +169,23 @@ export default (props)=>{
   }, [selectedRoute, updatedRoutes])
 
   // The exact empty result must still be current after the routing debounce.
-  const fundingAccount = (
+  const currentCheck = (
     allRoutes?.length === 0 &&
     fundingCheck?.session === fundingSession &&
     fundingCheck.routes === allRoutes
-  ) ? fundingSession.account : undefined
+  ) ? fundingCheck : undefined
+  const [ shortfall, setShortfall ] = useState()
+
+  useEffect(()=>{
+    if(!currentCheck) { return }
+    let active = true
+    usdcShortfall({ configuration, accept: props.accept, account }).then((short)=>{
+      if(active && short) { setShortfall(currentCheck) }
+    })
+    return ()=>{ active = false }
+  }, [currentCheck, configuration, props.accept, account])
+
+  const fundingAccount = currentCheck && shortfall === currentCheck ? account : undefined
 
   return(
     <PaymentRoutingContext.Provider value={{

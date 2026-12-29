@@ -228,6 +228,9 @@ For an unmanaged payment that accepts only native USDC on Base, Arbitrum or Sola
 set `funding: 'bitpont'` to offer optional help in the **Not Enough Funds** dialog.
 Leave this option out to keep the default checkout. The help is hidden for
 sales, integrations, multiple accepted assets, token filters and custom input tokens.
+When no route is available, the widget checks the connected wallet's native USDC
+balance through its configured RPC provider. It shows links only for a confirmed
+shortfall. A failed read or a missing Solana token account leaves the links hidden.
 
 The customer can review a swap or bridge on [Bitpont](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/)
 in a separate tab. Links contain no wallet, merchant, amount or order information.
