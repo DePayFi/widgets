@@ -33,15 +33,23 @@ describe('USDC funding in the empty checkout', ()=>{
     expect(render('second', 'bitpont')).not.toContain('Bitpont')
   })
 
-  it('offers SOL and Base USDC for the Solana mint with a fee reminder before both links', ()=>{
-    const assets = [{ blockchain: 'solana', token: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }]
+  it.each([
+    ['base', accept[0].token, 'Base', 'ETH', 'Ethereum'],
+    ['arbitrum', '0xaf88d065e77c8cc2239327c5edb3a432268e5831', 'Arbitrum', 'ETH', 'Base'],
+    ['solana', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Solana', 'SOL', 'Base']
+  ])('names the destination and gas token before either %s funding link', (blockchain, token, network, gas, source)=>{
+    const assets = [{ blockchain, token }]
     const html = render('payer', 'bitpont', 'payer', assets)
-    expect(html).toContain('Need USDC on Solana?')
-    expect(html).toContain('Keep SOL for network fees.')
+    const reminder = `Keep ${gas} on ${network} for network fees.`
+    expect(html).toContain(`Need USDC on ${network}?`)
+    expect(html).toContain(reminder)
     expect(html).toContain('Bitpont may earn a fee')
-    expect(html).toContain('Swap SOL for USDC on Bitpont')
-    expect(html).toContain('Bridge Base USDC on Bitpont')
-    expect(html.indexOf('Bitpont may earn a fee')).toBeLessThan(html.indexOf('https://www.bitpont.com/swap/sol/usdc/'))
+    expect(html).toContain(`Swap ${gas} for USDC on ${network}`)
+    expect(html).toContain(`Bridge USDC from ${source} to ${network}`)
+    const firstLink = html.indexOf('https://www.bitpont.com/')
+    expect(html.indexOf(reminder)).toBeLessThan(firstLink)
+    expect(html.indexOf('Bitpont may earn a fee')).toBeLessThan(firstLink)
+    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
     expect(render('second', 'bitpont', 'first', assets)).not.toContain('Bitpont')
   })
 
