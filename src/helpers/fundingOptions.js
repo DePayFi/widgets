@@ -32,6 +32,14 @@ const markets = [
   }
 ]
 
+// The router can report a best route before a separate all-routes lookup
+// returns empty. Only offer funding for an actual, priced request with neither.
+export const canFundEmptyCheckout = ({ accept, foundBest, routes })=>{
+  if(foundBest || !Array.isArray(routes) || routes.length !== 0 || accept?.length !== 1) { return false }
+  const amount = accept[0]?.amount
+  return Number.isFinite(amount) && amount > 0
+}
+
 export default ({ type, funding, integration, accept, allow, deny, whitelist, blacklist })=>{
   if(type !== 'payment' || funding !== 'bitpont' || integration || allow || deny || whitelist || blacklist) { return }
   if(!Array.isArray(accept) || accept.length !== 1) { return }

@@ -1,10 +1,26 @@
-import fundingOptions from 'src/helpers/fundingOptions'
+import fundingOptions, { canFundEmptyCheckout } from 'src/helpers/fundingOptions'
 
 describe('optional USDC funding', ()=>{
   const base = { blockchain: 'base', token: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' }
   const arbitrum = { blockchain: 'arbitrum', token: '0xaf88d065e77c8cc2239327c5edb3a432268e5831' }
   const solana = { blockchain: 'solana', token: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }
   const config = { type: 'payment', funding: 'bitpont', accept: [base] }
+
+  it('does not contradict a best route when the separate list comes back empty', ()=>{
+    const request = { accept: [{ ...base, amount: 0.01 }], foundBest: false, routes: [] }
+    expect(canFundEmptyCheckout(request)).toBe(true)
+    expect(canFundEmptyCheckout({ ...request, foundBest: true })).toBe(false)
+    expect(canFundEmptyCheckout({ ...request, routes: [{}] })).toBe(false)
+    expect(canFundEmptyCheckout({ ...request, routes: undefined })).toBe(false)
+  })
+
+  it('requires a priced payment even if a token was configured', ()=>{
+    const empty = { foundBest: false, routes: [] }
+    expect(canFundEmptyCheckout({ ...empty, accept: [] })).toBe(false)
+    for(const amount of [undefined, 0, -1, NaN, Infinity]) {
+      expect(canFundEmptyCheckout({ ...empty, accept: [{ ...base, amount }] })).toBe(false)
+    }
+  })
 
   it('only offers help for an explicit, unrestricted payment', ()=>{
     for(const override of [

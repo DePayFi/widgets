@@ -23,6 +23,7 @@ import routePayments from '../helpers/routePayments'
 import UpdatableContext from '../contexts/UpdatableContext'
 import WalletContext from '../contexts/WalletContext'
 import ErrorContext from '../contexts/ErrorContext'
+import { canFundEmptyCheckout } from '../helpers/fundingOptions'
 import { ethers } from 'ethers'
 
 const RELOAD_PERIOD = 15_000;
@@ -50,6 +51,7 @@ export default (props)=>{
     if(updatable == false || !props.accept || !account) { return }
     const check = configuration.funding === 'bitpont' && { session: fundingSession }
     if(check) { setFundingCheck(check) }
+    let foundBest = false
     let slowRoutingTimeout = setTimeout(() => { setSlowRouting(true) }, 3000)
     let allRoutesLoadedStart = Date.now()
     return new Promise((resolve, reject)=>{
@@ -57,6 +59,7 @@ export default (props)=>{
         accept: props.accept,
         account,
         best: (route)=>{
+          if(route) { foundBest = true }
           if(route && !selectedRoute) {
             roundAmounts([route]).then((routes)=>{
               setSelectedRoute(routes[0])
@@ -66,7 +69,7 @@ export default (props)=>{
         }
       }))
       .then((routes)=>{
-        if(check && routes?.length === 0) {
+        if(check && canFundEmptyCheckout({ accept: props.accept, foundBest, routes })) {
           setFundingCheck((latest)=>latest === check ? { ...check, routes } : latest)
         }
         setUpdatedRoutes(routes)
