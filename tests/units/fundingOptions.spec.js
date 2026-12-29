@@ -28,9 +28,9 @@ describe('optional USDC funding', ()=>{
 
   it('links only to static routes and never includes order data', ()=>{
     for(const [asset, paths] of [
-      [base, ['/swap/base/eth/usdc/', '/bridge/ethereum/usdc/base/usdc/']],
-      [arbitrum, ['/swap/arbitrum/eth/usdc/', '/bridge/base/usdc/arbitrum/usdc/']],
-      [solana, ['/swap/sol/usdc/', '/bridge/base/usdc/solana/usdc/']]
+      [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket']],
+      [arbitrum, ['/swap/arbitrum/eth/usdc/#swap-workspace', '/bridge/base/usdc/arbitrum/usdc/#bridgeTicket']],
+      [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket']]
     ]) {
       const accept = [{ ...asset, receiver: 'merchant', amount: 99 }]
       const { routes } = fundingOptions({ ...config, accept, wallet: 'wallet', payload: 'order' })
