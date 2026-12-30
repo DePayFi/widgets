@@ -17,7 +17,6 @@ const markets = [
     gasToken: 'ETH',
     token: '0xaf88d065e77c8cc2239327c5edb3a432268e5831',
     routes: [
-      { label: 'Swap ETH for USDC on Arbitrum', url: 'https://www.bitpont.com/swap/arbitrum/eth/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Base to Arbitrum', url: 'https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket' },
       { label: 'Bridge USDC from Solana to Arbitrum', url: 'https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket' }
     ]
@@ -40,6 +39,27 @@ const markets = [
     routes: [
       { label: 'Bridge USDC from Base to Polygon', url: 'https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket' },
       { label: 'Bridge USDC from Solana to Polygon', url: 'https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/#bridgeTicket' }
+    ]
+  },
+  {
+    blockchain: 'avalanche',
+    network: 'Avalanche',
+    gasToken: 'AVAX',
+    token: '0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e',
+    routes: [
+      { label: 'Bridge USDC from Base to Avalanche', url: 'https://www.bitpont.com/bridge/base/usdc/avalanche/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Avalanche', url: 'https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/#bridgeTicket' }
+    ]
+  },
+  {
+    blockchain: 'optimism',
+    network: 'Optimism',
+    gasToken: 'ETH',
+    token: '0x0b2c639c533813f4aa9d7837caf62653d097ff85',
+    routes: [
+      { label: 'Swap ETH for USDC on Optimism', url: 'https://www.bitpont.com/swap/optimism/eth/usdc/#swap-workspace' },
+      { label: 'Bridge USDC from Base to Optimism', url: 'https://www.bitpont.com/bridge/base/usdc/optimism/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Optimism', url: 'https://www.bitpont.com/bridge/solana/usdc/optimism/usdc/#bridgeTicket' }
     ]
   },
   {

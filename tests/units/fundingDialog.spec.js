@@ -38,6 +38,8 @@ describe('USDC funding in the empty checkout', ()=>{
     ['arbitrum', '0xaf88d065e77c8cc2239327c5edb3a432268e5831', 'Arbitrum', 'ETH', 'Base'],
     ['ethereum', '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', 'Ethereum', 'ETH', 'Base'],
     ['polygon', '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359', 'Polygon', 'POL', 'Base'],
+    ['avalanche', '0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e', 'Avalanche', 'AVAX', 'Base'],
+    ['optimism', '0x0b2c639c533813f4aa9d7837caf62653d097ff85', 'Optimism', 'ETH', 'Base'],
     ['solana', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Solana', 'SOL', 'Base']
   ])('names the destination and gas token before all %s funding links', (blockchain, token, network, gas, source)=>{
     const assets = [{ blockchain, token }]
@@ -46,7 +48,7 @@ describe('USDC funding in the empty checkout', ()=>{
     expect(html).toContain(`Need USDC on ${network}?`)
     expect(html).toContain(reminder)
     expect(html).toContain('Bitpont may earn a fee')
-    const bridgeOnly = blockchain === 'ethereum' || blockchain === 'polygon'
+    const bridgeOnly = ['ethereum', 'polygon', 'arbitrum', 'avalanche'].includes(blockchain)
     const swap = `Swap ${gas} for USDC on ${network}`
     if(bridgeOnly) {
       expect(html).not.toContain(swap)

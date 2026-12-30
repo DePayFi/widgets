@@ -68,7 +68,7 @@ export default ()=> {
                 <summary>Need USDC on {options.network}?</summary>
                 <p className="PaddingTopS PaddingBottomXS">
                   Fund your own wallet on {options.network}. Check the receiving address, minimum received and fees.
-                  For a bridge, you also need gas on the source network.
+                  Use native USDC, not USDC.e. For a bridge, you also need gas on the source network.
                   Keep {options.gasToken} on {options.network} for network fees.
                   Links open Bitpont in a new tab. Bitpont may earn a fee on eligible routes.
                   Once USDC arrives, restart checkout to review the payment.
