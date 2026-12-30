@@ -7,7 +7,8 @@ const markets = [
     token: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',
     routes: [
       { label: 'Swap ETH for USDC on Base', url: 'https://www.bitpont.com/swap/base/eth/usdc/#swap-workspace' },
-      { label: 'Bridge USDC from Ethereum to Base', url: 'https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Ethereum to Base', url: 'https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Base', url: 'https://www.bitpont.com/bridge/solana/usdc/base/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -17,7 +18,30 @@ const markets = [
     token: '0xaf88d065e77c8cc2239327c5edb3a432268e5831',
     routes: [
       { label: 'Swap ETH for USDC on Arbitrum', url: 'https://www.bitpont.com/swap/arbitrum/eth/usdc/#swap-workspace' },
-      { label: 'Bridge USDC from Base to Arbitrum', url: 'https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Base to Arbitrum', url: 'https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Arbitrum', url: 'https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket' }
+    ]
+  },
+  {
+    blockchain: 'ethereum',
+    network: 'Ethereum',
+    gasToken: 'ETH',
+    token: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+    routes: [
+      { label: 'Swap ETH for USDC on Ethereum', url: 'https://www.bitpont.com/swap/ethereum/eth/usdc/#swap-workspace' },
+      { label: 'Bridge USDC from Base to Ethereum', url: 'https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Ethereum', url: 'https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/#bridgeTicket' }
+    ]
+  },
+  {
+    blockchain: 'polygon',
+    network: 'Polygon',
+    gasToken: 'POL',
+    token: '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',
+    routes: [
+      { label: 'Swap POL for USDC on Polygon', url: 'https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace' },
+      { label: 'Bridge USDC from Base to Polygon', url: 'https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket' },
+      { label: 'Bridge USDC from Solana to Polygon', url: 'https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -27,7 +51,8 @@ const markets = [
     token: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
     routes: [
       { label: 'Swap SOL for USDC on Solana', url: 'https://www.bitpont.com/swap/sol/usdc/#swap-workspace' },
-      { label: 'Bridge USDC from Base to Solana', url: 'https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Base to Solana', url: 'https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket' },
+      { label: 'Swap USDT for USDC on Solana', url: 'https://www.bitpont.com/swap/usdt/usdc/#swap-workspace' }
     ]
   }
 ]

@@ -40,6 +40,20 @@ describe('checking a shortfall after routing returns no options', ()=>{
     }
   )
 
+  it.each([
+    ['ethereum', '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'],
+    ['polygon', '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359']
+  ])('checks native USDC on %s and rejects a different settlement market', async (blockchain, token)=>{
+    const market = { blockchain, token }
+    expect(await check(market, {}, base)).toBe(false)
+    expect(balance).not.toHaveBeenCalled()
+    balance.mockResolvedValueOnce(ethers.BigNumber.from(249999)).mockResolvedValueOnce(ethers.BigNumber.from(250000))
+    expect(await check(market)).toBe(true)
+    expect(await check(market)).toBe(false)
+    expect(Token).toHaveBeenCalledWith({ blockchain, address: token })
+    expect(request).not.toHaveBeenCalled()
+  })
+
   it('suppresses links on an RPC failure or missing result', async ()=>{
     balance.mockRejectedValueOnce(new Error('offline'))
     expect(await check(base)).toBe(false)

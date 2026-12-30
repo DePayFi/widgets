@@ -3,6 +3,8 @@ import fundingOptions, { canFundEmptyCheckout } from 'src/helpers/fundingOptions
 describe('optional USDC funding', ()=>{
   const base = { blockchain: 'base', token: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' }
   const arbitrum = { blockchain: 'arbitrum', token: '0xaf88d065e77c8cc2239327c5edb3a432268e5831' }
+  const ethereum = { blockchain: 'ethereum', token: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48' }
+  const polygon = { blockchain: 'polygon', token: '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359' }
   const solana = { blockchain: 'solana', token: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }
   const config = { type: 'payment', funding: 'bitpont', accept: [base] }
 
@@ -35,6 +37,8 @@ describe('optional USDC funding', ()=>{
   it('checks both network and address, including case for Solana', ()=>{
     for(const payment of [
       { ...base, blockchain: 'arbitrum' }, { ...base, token: 'USDC' },
+      { ...polygon, token: '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174' }, // Bridged USDC.e
+      { ...ethereum, token: polygon.token }, { ...polygon, token: ethereum.token },
       { ...solana, token: solana.token.toLowerCase() }, { ...base, fromToken: 'other' },
       { ...base, toToken: 'other' }, { ...base, fromAmount: 1 }, {}
     ]) {
@@ -44,9 +48,11 @@ describe('optional USDC funding', ()=>{
 
   it('links only to static routes and never includes order data', ()=>{
     for(const [asset, paths] of [
-      [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket']],
-      [arbitrum, ['/swap/arbitrum/eth/usdc/#swap-workspace', '/bridge/base/usdc/arbitrum/usdc/#bridgeTicket']],
-      [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket']]
+      [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket', '/bridge/solana/usdc/base/usdc/#bridgeTicket']],
+      [arbitrum, ['/swap/arbitrum/eth/usdc/#swap-workspace', '/bridge/base/usdc/arbitrum/usdc/#bridgeTicket', '/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket']],
+      [ethereum, ['/swap/ethereum/eth/usdc/#swap-workspace', '/bridge/base/usdc/ethereum/usdc/#bridgeTicket', '/bridge/solana/usdc/ethereum/usdc/#bridgeTicket']],
+      [polygon, ['/swap/polygon/pol/usdc/#swap-workspace', '/bridge/base/usdc/polygon/usdc/#bridgeTicket', '/bridge/solana/usdc/polygon/usdc/#bridgeTicket']],
+      [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket', '/swap/usdt/usdc/#swap-workspace']]
     ]) {
       const accept = [{ ...asset, receiver: 'merchant', amount: 99 }]
       const { routes } = fundingOptions({ ...config, accept, wallet: 'wallet', payload: 'order' })

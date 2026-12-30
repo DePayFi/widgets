@@ -36,8 +36,10 @@ describe('USDC funding in the empty checkout', ()=>{
   it.each([
     ['base', accept[0].token, 'Base', 'ETH', 'Ethereum'],
     ['arbitrum', '0xaf88d065e77c8cc2239327c5edb3a432268e5831', 'Arbitrum', 'ETH', 'Base'],
+    ['ethereum', '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', 'Ethereum', 'ETH', 'Base'],
+    ['polygon', '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359', 'Polygon', 'POL', 'Base'],
     ['solana', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Solana', 'SOL', 'Base']
-  ])('names the destination and gas token before either %s funding link', (blockchain, token, network, gas, source)=>{
+  ])('names the destination and gas token before all %s funding links', (blockchain, token, network, gas, source)=>{
     const assets = [{ blockchain, token }]
     const html = render('payer', 'bitpont', 'payer', assets)
     const reminder = `Keep ${gas} on ${network} for network fees.`
@@ -46,10 +48,13 @@ describe('USDC funding in the empty checkout', ()=>{
     expect(html).toContain('Bitpont may earn a fee')
     expect(html).toContain(`Swap ${gas} for USDC on ${network}`)
     expect(html).toContain(`Bridge USDC from ${source} to ${network}`)
+    expect(html).toContain(network === 'Solana' ? 'Swap USDT for USDC on Solana' : `Bridge USDC from Solana to ${network}`)
+    expect(html).toContain('source network')
+    expect(render('payer', undefined, 'payer', assets)).not.toContain('Bitpont')
     const firstLink = html.indexOf('https://www.bitpont.com/')
     expect(html.indexOf(reminder)).toBeLessThan(firstLink)
     expect(html.indexOf('Bitpont may earn a fee')).toBeLessThan(firstLink)
-    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
+    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3)
     expect(render('second', 'bitpont', 'first', assets)).not.toContain('Bitpont')
   })
 
