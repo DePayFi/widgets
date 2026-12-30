@@ -1,6 +1,6 @@
 import ClosableContext from 'src/contexts/ClosableContext'
 import ConfigurationContext from 'src/contexts/ConfigurationContext'
-import NoPaymentOptionFoundDialog from 'src/dialogs/NoPaymentOptionFoundDialog'
+import NoPaymentOptionFoundDialog, { revealFunding } from 'src/dialogs/NoPaymentOptionFoundDialog'
 import PaymentRoutingContext from 'src/contexts/PaymentRoutingContext'
 import React from 'react'
 import WalletContext from 'src/contexts/WalletContext'
@@ -73,5 +73,19 @@ describe('USDC funding in the empty checkout', ()=>{
     expect(html).not.toContain('Keep SOL')
     expect(html).toContain('restart checkout')
     expect(html).toContain('does not complete this purchase')
+  })
+})
+
+describe('opening optional funding in a scrollable checkout', ()=>{
+  it.each([
+    ['two links below the footer', true, 420, 820, 165],
+    ['the whole section already fits', true, 120, 640, 25],
+    ['a tall section keeps its summary and fee reminder first', true, 190, 900, 155],
+    ['closing the section', false, 420, 820, 25],
+  ])('%s', (_, open, top, bottom, expected)=>{
+    const body = { scrollTop: 25, getBoundingClientRect: ()=>({ top: 60, bottom: 680 }) }
+    const section = { open, getBoundingClientRect: ()=>({ top, bottom }) }
+    revealFunding(body, section)
+    expect(body.scrollTop).toBe(expected)
   })
 })
