@@ -46,7 +46,14 @@ describe('USDC funding in the empty checkout', ()=>{
     expect(html).toContain(`Need USDC on ${network}?`)
     expect(html).toContain(reminder)
     expect(html).toContain('Bitpont may earn a fee')
-    expect(html).toContain(`Swap ${gas} for USDC on ${network}`)
+    const bridgeOnly = blockchain === 'ethereum' || blockchain === 'polygon'
+    const swap = `Swap ${gas} for USDC on ${network}`
+    if(bridgeOnly) {
+      expect(html).not.toContain(swap)
+      expect(html).not.toContain('https://www.bitpont.com/swap/')
+    } else {
+      expect(html).toContain(swap)
+    }
     expect(html).toContain(`Bridge USDC from ${source} to ${network}`)
     expect(html).toContain(network === 'Solana' ? 'Swap USDT for USDC on Solana' : `Bridge USDC from Solana to ${network}`)
     expect(html).toContain('source network')
@@ -54,7 +61,7 @@ describe('USDC funding in the empty checkout', ()=>{
     const firstLink = html.indexOf('https://www.bitpont.com/')
     expect(html.indexOf(reminder)).toBeLessThan(firstLink)
     expect(html.indexOf('Bitpont may earn a fee')).toBeLessThan(firstLink)
-    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3)
+    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(bridgeOnly ? 2 : 3)
     expect(render('second', 'bitpont', 'first', assets)).not.toContain('Bitpont')
   })
 
