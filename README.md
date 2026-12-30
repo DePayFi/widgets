@@ -234,9 +234,11 @@ balance through its configured RPC provider. It shows links only for a confirmed
 shortfall. A failed read or a missing Solana token account leaves the links hidden.
 
 The customer can review a swap or bridge on [Bitpont](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/)
-in a separate tab. For Ethereum, Polygon, Base and Arbitrum, customers can
-also bridge USDC from Solana. For Solana payments, they can swap USDT for
-USDC on Solana. A bridge requires a receiving address on the payment network.
+in a separate tab. Base and Arbitrum swaps are currently available from ETH,
+while Ethereum and Polygon swaps remain hidden until their providers are
+verified. Ethereum, Polygon, Base and Arbitrum customers can bridge USDC from
+Solana. For Solana payments, they can swap USDT for USDC on Solana. A bridge
+requires a receiving address on the payment network.
 Links contain no wallet, merchant, amount or order information.
 Bitpont can earn fees on completed swaps and bridges. The customer funds their
 own wallet. When there are no routes the widget pauses updates. Once USDC
