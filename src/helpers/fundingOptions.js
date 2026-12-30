@@ -28,7 +28,6 @@ const markets = [
     gasToken: 'ETH',
     token: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
     routes: [
-      { label: 'Swap ETH for USDC on Ethereum', url: 'https://www.bitpont.com/swap/ethereum/eth/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Base to Ethereum', url: 'https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/#bridgeTicket' },
       { label: 'Bridge USDC from Solana to Ethereum', url: 'https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/#bridgeTicket' }
     ]
@@ -39,7 +38,6 @@ const markets = [
     gasToken: 'POL',
     token: '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',
     routes: [
-      { label: 'Swap POL for USDC on Polygon', url: 'https://www.bitpont.com/swap/polygon/pol/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Base to Polygon', url: 'https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket' },
       { label: 'Bridge USDC from Solana to Polygon', url: 'https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/#bridgeTicket' }
     ]
