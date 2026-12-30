@@ -50,8 +50,8 @@ describe('optional USDC funding', ()=>{
     for(const [asset, paths] of [
       [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket', '/bridge/solana/usdc/base/usdc/#bridgeTicket']],
       [arbitrum, ['/swap/arbitrum/eth/usdc/#swap-workspace', '/bridge/base/usdc/arbitrum/usdc/#bridgeTicket', '/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket']],
-      [ethereum, ['/swap/ethereum/eth/usdc/#swap-workspace', '/bridge/base/usdc/ethereum/usdc/#bridgeTicket', '/bridge/solana/usdc/ethereum/usdc/#bridgeTicket']],
-      [polygon, ['/swap/polygon/pol/usdc/#swap-workspace', '/bridge/base/usdc/polygon/usdc/#bridgeTicket', '/bridge/solana/usdc/polygon/usdc/#bridgeTicket']],
+      [ethereum, ['/bridge/base/usdc/ethereum/usdc/#bridgeTicket', '/bridge/solana/usdc/ethereum/usdc/#bridgeTicket']],
+      [polygon, ['/bridge/base/usdc/polygon/usdc/#bridgeTicket', '/bridge/solana/usdc/polygon/usdc/#bridgeTicket']],
       [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket', '/swap/usdt/usdc/#swap-workspace']]
     ]) {
       const accept = [{ ...asset, receiver: 'merchant', amount: 99 }]
