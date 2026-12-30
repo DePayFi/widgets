@@ -6,11 +6,21 @@ import ConfigurationContext from '../contexts/ConfigurationContext'
 import Dialog from '../components/Dialog'
 import QuestionsGraphic from '../graphics/wallets/questions'
 import PaymentRoutingContext from '../contexts/PaymentRoutingContext'
-import React, { useContext } from 'react'
+import React, { useContext, useRef } from 'react'
 import WalletContext from '../contexts/WalletContext'
+
+// Scroll only the dialog. For tall sections, show the summary and fee reminder first.
+export const revealFunding = (body, section)=>{
+  if(!body || !section.open) { return }
+  const viewport = body.getBoundingClientRect()
+  const bounds = section.getBoundingClientRect()
+  const shift = Math.min(bounds.bottom - viewport.bottom, bounds.top - viewport.top)
+  if(shift > 0) { body.scrollTop += Math.ceil(shift) }
+}
 
 export default ()=> {
 
+  const bodyRef = useRef(null)
   const configuration = useContext(ConfigurationContext)
   const { accept } = configuration
   const { close } = useContext(ClosableContext)
@@ -20,6 +30,7 @@ export default ()=> {
 
   return(
     <Dialog
+      bodyRef={ bodyRef }
       header={
         <div className="PaddingTopS PaddingLeftM PaddingRightM TextLeft">
           <a 
@@ -64,7 +75,10 @@ export default ()=> {
             </div>
 
             { options && (
-              <details className="Text PaddingTopS PaddingBottomXS PaddingLeftM PaddingRightM">
+              <details
+                className="Text PaddingTopS PaddingBottomXS PaddingLeftM PaddingRightM"
+                onToggle={ (event)=>revealFunding(bodyRef.current, event.currentTarget) }
+              >
                 <summary>Need USDC on {options.network}?</summary>
                 <p className="PaddingTopS PaddingBottomXS">
                   Fund your own wallet on {options.network}. Check the receiving address, minimum received and fees.
