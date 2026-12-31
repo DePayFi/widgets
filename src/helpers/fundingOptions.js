@@ -8,7 +8,8 @@ const markets = [
     routes: [
       { label: 'Swap ETH for USDC on Base', url: 'https://www.bitpont.com/swap/base/eth/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Ethereum to Base', url: 'https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Base', url: 'https://www.bitpont.com/bridge/solana/usdc/base/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Base', url: 'https://www.bitpont.com/bridge/solana/usdc/base/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Base', url: 'https://www.bitpont.com/bridge/evm-56/usdc/base/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -18,7 +19,8 @@ const markets = [
     token: '0xaf88d065e77c8cc2239327c5edb3a432268e5831',
     routes: [
       { label: 'Bridge USDC from Base to Arbitrum', url: 'https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Arbitrum', url: 'https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Arbitrum', url: 'https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Arbitrum', url: 'https://www.bitpont.com/bridge/evm-56/usdc/arbitrum/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -28,7 +30,8 @@ const markets = [
     token: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
     routes: [
       { label: 'Bridge USDC from Base to Ethereum', url: 'https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Ethereum', url: 'https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Ethereum', url: 'https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Ethereum', url: 'https://www.bitpont.com/bridge/evm-56/usdc/ethereum/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -38,7 +41,8 @@ const markets = [
     token: '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',
     routes: [
       { label: 'Bridge USDC from Base to Polygon', url: 'https://www.bitpont.com/bridge/base/usdc/polygon/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Polygon', url: 'https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Polygon', url: 'https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Polygon', url: 'https://www.bitpont.com/bridge/evm-56/usdc/polygon/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -48,7 +52,8 @@ const markets = [
     token: '0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e',
     routes: [
       { label: 'Bridge USDC from Base to Avalanche', url: 'https://www.bitpont.com/bridge/base/usdc/avalanche/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Avalanche', url: 'https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Avalanche', url: 'https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Avalanche', url: 'https://www.bitpont.com/bridge/evm-56/usdc/avalanche/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -59,7 +64,8 @@ const markets = [
     routes: [
       { label: 'Swap ETH for USDC on Optimism', url: 'https://www.bitpont.com/swap/optimism/eth/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Base to Optimism', url: 'https://www.bitpont.com/bridge/base/usdc/optimism/usdc/#bridgeTicket' },
-      { label: 'Bridge USDC from Solana to Optimism', url: 'https://www.bitpont.com/bridge/solana/usdc/optimism/usdc/#bridgeTicket' }
+      { label: 'Bridge USDC from Solana to Optimism', url: 'https://www.bitpont.com/bridge/solana/usdc/optimism/usdc/#bridgeTicket' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Optimism', url: 'https://www.bitpont.com/bridge/evm-56/usdc/optimism/usdc/#bridgeTicket' }
     ]
   },
   {
@@ -70,7 +76,8 @@ const markets = [
     routes: [
       { label: 'Swap SOL for USDC on Solana', url: 'https://www.bitpont.com/swap/sol/usdc/#swap-workspace' },
       { label: 'Bridge USDC from Base to Solana', url: 'https://www.bitpont.com/bridge/base/usdc/solana/usdc/#bridgeTicket' },
-      { label: 'Swap USDT for USDC on Solana', url: 'https://www.bitpont.com/swap/usdt/usdc/#swap-workspace' }
+      { label: 'Swap USDT for USDC on Solana', url: 'https://www.bitpont.com/swap/usdt/usdc/#swap-workspace' },
+      { label: 'Bridge Binance-Peg USDC from BNB Smart Chain to Solana', url: 'https://www.bitpont.com/bridge/evm-56/usdc/solana/usdc/#bridgeTicket' }
     ]
   }
 ]

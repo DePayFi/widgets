@@ -63,7 +63,7 @@ describe('USDC funding in the empty checkout', ()=>{
     const firstLink = html.indexOf('https://www.bitpont.com/')
     expect(html.indexOf(reminder)).toBeLessThan(firstLink)
     expect(html.indexOf('Bitpont may earn a fee')).toBeLessThan(firstLink)
-    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(bridgeOnly ? 2 : 3)
+    expect(html.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(bridgeOnly ? 3 : 4)
     expect(render('second', 'bitpont', 'first', assets)).not.toContain('Bitpont')
   })
 

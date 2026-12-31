@@ -53,13 +53,13 @@ describe('optional USDC funding', ()=>{
 
   it('links only to static routes and never includes order data', ()=>{
     for(const [asset, paths] of [
-      [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket', '/bridge/solana/usdc/base/usdc/#bridgeTicket']],
-      [arbitrum, ['/bridge/base/usdc/arbitrum/usdc/#bridgeTicket', '/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket']],
-      [ethereum, ['/bridge/base/usdc/ethereum/usdc/#bridgeTicket', '/bridge/solana/usdc/ethereum/usdc/#bridgeTicket']],
-      [polygon, ['/bridge/base/usdc/polygon/usdc/#bridgeTicket', '/bridge/solana/usdc/polygon/usdc/#bridgeTicket']],
-      [avalanche, ['/bridge/base/usdc/avalanche/usdc/#bridgeTicket', '/bridge/solana/usdc/avalanche/usdc/#bridgeTicket']],
-      [optimism, ['/swap/optimism/eth/usdc/#swap-workspace', '/bridge/base/usdc/optimism/usdc/#bridgeTicket', '/bridge/solana/usdc/optimism/usdc/#bridgeTicket']],
-      [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket', '/swap/usdt/usdc/#swap-workspace']]
+      [base, ['/swap/base/eth/usdc/#swap-workspace', '/bridge/ethereum/usdc/base/usdc/#bridgeTicket', '/bridge/solana/usdc/base/usdc/#bridgeTicket', '/bridge/evm-56/usdc/base/usdc/#bridgeTicket']],
+      [arbitrum, ['/bridge/base/usdc/arbitrum/usdc/#bridgeTicket', '/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket', '/bridge/evm-56/usdc/arbitrum/usdc/#bridgeTicket']],
+      [ethereum, ['/bridge/base/usdc/ethereum/usdc/#bridgeTicket', '/bridge/solana/usdc/ethereum/usdc/#bridgeTicket', '/bridge/evm-56/usdc/ethereum/usdc/#bridgeTicket']],
+      [polygon, ['/bridge/base/usdc/polygon/usdc/#bridgeTicket', '/bridge/solana/usdc/polygon/usdc/#bridgeTicket', '/bridge/evm-56/usdc/polygon/usdc/#bridgeTicket']],
+      [avalanche, ['/bridge/base/usdc/avalanche/usdc/#bridgeTicket', '/bridge/solana/usdc/avalanche/usdc/#bridgeTicket', '/bridge/evm-56/usdc/avalanche/usdc/#bridgeTicket']],
+      [optimism, ['/swap/optimism/eth/usdc/#swap-workspace', '/bridge/base/usdc/optimism/usdc/#bridgeTicket', '/bridge/solana/usdc/optimism/usdc/#bridgeTicket', '/bridge/evm-56/usdc/optimism/usdc/#bridgeTicket']],
+      [solana, ['/swap/sol/usdc/#swap-workspace', '/bridge/base/usdc/solana/usdc/#bridgeTicket', '/swap/usdt/usdc/#swap-workspace', '/bridge/evm-56/usdc/solana/usdc/#bridgeTicket']]
     ]) {
       const accept = [{ ...asset, receiver: 'merchant', amount: 99 }]
       const { routes } = fundingOptions({ ...config, accept, wallet: 'wallet', payload: 'order' })
