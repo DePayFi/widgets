@@ -17,12 +17,14 @@ import ChangableAmountContext from '../contexts/ChangableAmountContext'
 import ConfigurationContext from '../contexts/ConfigurationContext'
 import debounce from '../helpers/debounce'
 import PaymentRoutingContext from '../contexts/PaymentRoutingContext'
-import React, { useState, useContext, useEffect, useCallback } from 'react'
+import React, { useState, useContext, useEffect, useCallback, useMemo } from 'react'
 import round from '../helpers/round'
 import routePayments from '../helpers/routePayments'
 import UpdatableContext from '../contexts/UpdatableContext'
+import usdcShortfall from '../helpers/usdcShortfall'
 import WalletContext from '../contexts/WalletContext'
 import ErrorContext from '../contexts/ErrorContext'
+import { canFundEmptyCheckout } from '../helpers/fundingOptions'
 import { ethers } from 'ethers'
 
 const RELOAD_PERIOD = 15_000;
@@ -41,8 +43,16 @@ export default (props)=>{
   const { amountsMissing, amount } = useContext(ChangableAmountContext)
   const { setError } = useContext(ErrorContext)
 
+  // Tie optional funding help to the wallet and checkout that requested routes.
+  // Never infer that a late, empty result belongs to the currently visible wallet.
+  const fundingSession = useMemo(()=>({ account, wallet, accept: props.accept }), [account, wallet, props.accept])
+  const [ fundingCheck, setFundingCheck ] = useState()
+
   const getPaymentRoutes = async ({ allRoutes, selectedRoute, updatable })=>{
     if(updatable == false || !props.accept || !account) { return }
+    const check = configuration.funding === 'bitpont' && { session: fundingSession }
+    if(check) { setFundingCheck(check) }
+    let foundBest = false
     let slowRoutingTimeout = setTimeout(() => { setSlowRouting(true) }, 3000)
     let allRoutesLoadedStart = Date.now()
     return new Promise((resolve, reject)=>{
@@ -50,6 +60,7 @@ export default (props)=>{
         accept: props.accept,
         account,
         best: (route)=>{
+          if(route) { foundBest = true }
           if(route && !selectedRoute) {
             roundAmounts([route]).then((routes)=>{
               setSelectedRoute(routes[0])
@@ -59,6 +70,9 @@ export default (props)=>{
         }
       }))
       .then((routes)=>{
+        if(check && canFundEmptyCheckout({ accept: props.accept, foundBest, routes })) {
+          setFundingCheck((latest)=>latest === check ? { ...check, routes } : latest)
+        }
         setUpdatedRoutes(routes)
         clearInterval(slowRoutingTimeout)
         resolve()
@@ -154,12 +168,32 @@ export default (props)=>{
     updateAllRoutes(selectedRoute, updatedRoutes)
   }, [selectedRoute, updatedRoutes])
 
+  // The exact empty result must still be current after the routing debounce.
+  const currentCheck = (
+    allRoutes?.length === 0 &&
+    fundingCheck?.session === fundingSession &&
+    fundingCheck.routes === allRoutes
+  ) ? fundingCheck : undefined
+  const [ shortfall, setShortfall ] = useState()
+
+  useEffect(()=>{
+    if(!currentCheck) { return }
+    let active = true
+    usdcShortfall({ configuration, accept: props.accept, account }).then((short)=>{
+      if(active && short) { setShortfall(currentCheck) }
+    })
+    return ()=>{ active = false }
+  }, [currentCheck, configuration, props.accept, account])
+
+  const fundingAccount = currentCheck && shortfall === currentCheck ? account : undefined
+
   return(
     <PaymentRoutingContext.Provider value={{
       selectedRoute,
       setSelectedRoute,
       refreshPaymentRoutes,
       allRoutes,
+      fundingAccount,
       allRoutesLoaded,
       slowRouting,
       updatedRouteWithNewPrice,

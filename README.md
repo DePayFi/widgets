@@ -222,6 +222,32 @@ If you do not pass an amount, the user will be able to select an amount within t
 The address receiving the payment. Always double check that you've set the right address.
 
 
+#### funding
+
+Set `funding: 'bitpont'` to offer help in the **Not Enough Funds** dialog.
+This option supports unmanaged payments that accept only native USDC on one
+network (Base, Arbitrum, Ethereum, Polygon, Avalanche, Optimism or Solana).
+Leave this option out to keep the default checkout. The help is hidden for
+sales, integrations, multiple accepted assets, token filters and custom input tokens.
+When no route is available, the widget checks the connected wallet's native USDC
+balance through its configured RPC provider. It shows links only for a confirmed
+shortfall. A failed read or a missing Solana token account leaves the links hidden.
+
+The customer can review a swap or bridge on [Bitpont](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/)
+in a separate tab. Base and Optimism have indicative ETH-to-USDC quotes.
+Ethereum, Polygon, Arbitrum and Avalanche local swaps remain hidden until their
+providers can be verified. For each of these EVM payment networks, the customer
+can bridge native USDC from Solana; for Avalanche and Optimism, Base is another
+source. Solana payments can use a SOL or USDT swap or a Base USDC bridge.
+Native USDC and bridged USDC.e are different tokens. A bridge requires a
+receiving address on the payment network, native gas on the source network and a
+fresh quote. Never assume a market link guarantees a usable route.
+Links contain no wallet, merchant, amount or order information.
+Bitpont can earn fees on completed swaps and bridges. The customer funds their
+own wallet. When there are no routes the widget pauses updates. Once USDC
+arrives, restart checkout with a fresh payment request so the customer can
+review the new routes and approve payment separately.
+
 #### amount
 
 ##### fixed currency amounts
